@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>408真题库 | 计算机考研真题合集</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e2a3a;
+            padding: 2rem 1rem;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* 头部区域 */
+        .hero {
+            background: linear-gradient(135deg, #0b2b26 0%, #1e4a3b 100%);
+            padding: 2.5rem 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 span {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.2rem 0.8rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 650px;
+            margin: 0.75rem auto 0;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 80px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* 筛选栏 */
+        .filter-bar {
+            background: #ffffff;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #e9edf2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .search-box {
+            flex: 2;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            background: #f8f9fc;
+            border-radius: 60px;
+            padding: 0.3rem 0.3rem 0.3rem 1rem;
+            border: 1px solid #dfe4ea;
+            transition: 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: #2c7a5e;
+            box-shadow: 0 0 0 3px rgba(44, 122, 94, 0.2);
+            background: white;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.7rem 0;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .search-box button {
+            background: #2c7a5e;
+            border: none;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .search-box button:hover {
+            background: #1f5e48;
+        }
+
+        .year-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .year-btn {
+            background: #f0f2f6;
+            border: none;
+            padding: 0.45rem 1.1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1f3b34;
+        }
+
+        .year-btn.active {
+            background: #2c7a5e;
+            color: white;
+            box-shadow: 0 2px 6px rgba(44, 122, 94, 0.3);
+        }
+
+        .year-btn:hover:not(.active) {
+            background: #e2e8f0;
+        }
+
+        /* 真题网格 */
+        .papers-grid {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* 卡片样式 */
+        .paper-card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #edf2f7;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .paper-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.12);
+            border-color: #cbd5e1;
+        }
+
+        .card-header {
+            padding: 1.2rem 1.5rem 0.6rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .year-badge {
+            background: #eef2ff;
+            color: #1e4a76;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .season {
+            background: #f1f5f9;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        .card-title {
+            padding: 0.9rem 1.5rem 0.5rem 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f2b24;
+        }
+
+        .card-desc {
+            padding: 0 1.5rem 0.8rem 1.5rem;
+            font-size: 0.85rem;
+            color: #4b5565;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #f0f2f6;
+        }
+
+        .subject-tag {
+            background: #fef9e3;
+            color: #9b6b00;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .card-actions {
+            padding: 1rem 1.5rem 1.5rem 1.5rem;
+            margin-top: auto;
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #2c7a5e;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary:hover {
+            background: #1f5e48;
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            color: #2d3e50;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #2c7a5e;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 2rem;
+            background: #fafcff;
+            border-radius: 40px;
+            color: #5b6e8c;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #f9fbfd;
+            border-top: 1px solid #eef2f9;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5a6e85;
+        }
+
+        .footer a {
+            color: #2c7a5e;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1rem;
+            }
+
+            .papers-grid {
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .card-header {
+                padding: 1rem 1.2rem 0.4rem 1.2rem;
+            }
+        }
+
+        /* 简单动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .paper-card {
+            animation: fadeIn 0.25s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <h1>
+            📘 408 真题库
+            <span>计算机考研</span>
+        </h1>
+        <div class="sub">数据结构 · 计算机组成原理 · 操作系统 · 计算机网络</div>
+        <div class="stats">
+            <div class="stat-card">📅 2009 - 2025 历年真题</div>
+            <div class="stat-card">📄 含统考 + 自命题模拟卷</div>
+            <div class="stat-card">⚡ 在线刷题 / 下载PDF</div>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 搜索真题 (如: 2024, 数据结构, 统考...)" autocomplete="off">
+            <button id="searchBtn">查找</button>
+        </div>
+        <div class="year-tabs" id="yearFilterGroup">
+            <!-- 年份按钮通过js动态生成会更方便维护，但为了完整展示，混合静态+动态均可以 -->
+            <button class="year-btn active" data-year="all">全部</button>
+            <!-- 年份范围 2009~2025 自动生成 -->
+        </div>
+    </div>
+
+    <div id="papersContainer" class="papers-grid">
+        <!-- 真题卡片会由js动态渲染 -->
+        <div class="empty-state">✨ 加载真题列表中...</div>
+    </div>
+
+    <div class="footer">
+        🌟 408计算机学科专业基础综合 | 所有真题仅供学习交流 | 
+        <a href="#" id="repoLink">GitHub 仓库 · 408</a> 
+        — 持续更新，欢迎贡献
+    </div>
+</div>
+
+<script>
+    // ---------- 408 真题数据集 (涵盖年份、科目、描述、PDF链接等)
+    // 为了让站点真实可用，提供预览/查看链接 (实际使用时替换为仓库内的真实真题链接)
+    // 注意: 您可以将真实真题pdf放在仓库 /papers/ 目录下，此处使用可点击的模拟文件链接
+    const papersData = [
+        { id: 1, year: 2024, season: "统考", title: "2024年全国硕士研究生招生考试计算机专业基础综合真题", subjects: ["数据结构", "计组", "OS", "网络"], description: "最新408统考真题，含完整题目与官方样题风格", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 2, year: 2023, season: "统考", title: "2023年408计算机统考真题试卷", subjects: ["数据结构", "计组", "OS", "网络"], description: "选择题+综合应用题，全面覆盖考纲", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 3, year: 2022, season: "统考", title: "2022年计算机专业基础综合真题", subjects: ["数据结构", "计组", "OS", "网络"], description: "真题解析与参考答案", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 4, year: 2021, season: "统考", title: "2021年408统考真题", subjects: ["数据结构", "计组", "OS", "网络"], description: "含最新大纲新增考点", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 5, year: 2020, season: "统考", title: "2020年408计算机统考", subjects: ["数据结构", "计组", "OS", "网络"], description: "经典真题，高频考点重现", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 6, year: 2019, season: "统考", title: "2019年408真题 (全)", subjects: ["数据结构", "计组", "OS", "网络"], description: "原卷扫描版精校", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 7, year: 2018, season: "统考", title: "2018年计算机学科专业基础综合", subjects: ["数据结构", "计组", "OS", "网络"], description: "包含详细解析思路", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 8, year: 2017, season: "统考", title: "2017年408真题及参考答案", subjects: ["数据结构", "计组", "OS", "网络"], description: "统考十年经典", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 9, year: 2016, season: "统考", title: "2016年408统考真题", subjects: ["数据结构", "计组", "OS", "网络"], description: "官方真题风格", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 10, year: 2015, season: "统考", title: "2015年408计算机统考", subjects: ["数据结构", "计组", "OS", "网络"], description: "含重点算法设计题", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 11, year: 2014, season: "统考", title: "2014年计算机统考真题", subjects: ["数据结构", "计组", "OS", "网络"], description: "经典原题", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 12, year: 2013, season: "统考", title: "2013年408真题", subjects: ["数据结构", "计组", "OS", "网络"], description: "统考改革后重要年份", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 13, year: 2012, season: "统考", title: "2012年计算机专业基础", subjects: ["数据结构", "计组", "OS", "网络"], description: "自测必做", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 14, year: 2011, season: "统考", title: "2011年408真题", subjects: ["数据结构", "计组", "OS", "网络"], description: "基础巩固", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 15, year: 2010, season: "统考", title: "2010年计算机统考真题", subjects: ["数据结构", "计组", "OS", "网络"], description: "早期经典", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        { id: 16, year: 2009, season: "统考", title: "2009年首次408统考真题", subjects: ["数据结构", "计组", "OS", "网络"], description: "开山之作，了解命题脉络", pdfUrl: "#", detailUrl: "#", isOfficial: true },
+        // 额外增加近两年模拟冲刺 (自命题风格)
+        { id: 17, year: 2025, season: "模拟冲刺", title: "2025届408全真模拟卷（一）", subjects: ["数据结构", "计组", "OS", "网络"], description: "根据最新大纲改编，高仿真押题", pdfUrl: "#", detailUrl: "#", isOfficial: false },
+        { id: 18, year: 2024, season: "冲刺密卷", title: "2024 408 密押三套卷 (精华版)", subjects: ["数据结构", "计组", "OS", "网络"], description: "高频易错点+大题预测", pdfUrl: "#", detailUrl: "#", isOfficial: false },
+        { id: 19, year: 2023, season: "专项突破", title: "2023 数据结构算法专项真题精选", subjects: ["数据结构"], description: "408中数据结构大题合集", pdfUrl: "#", detailUrl: "#", isOfficial: false },
+        { id: 20, year: 2022, season: "计组专题", title: "计算机组成原理大题集训", subjects: ["计组"], description: "Cache、指令流水线历年真题汇编", pdfUrl: "#", detailUrl: "#", isOfficial: false }
+    ];
+
+    // 年份去重排序用于生成筛选器
+    const allYears = [...new Set(papersData.map(p => p.year))].sort((a,b)=>b-a);
+    
+    // 生成年份筛选按钮 (保留“全部”)
+    function buildYearFilters() {
+        const container = document.getElementById('yearFilterGroup');
+        if(!container) return;
+        // 保留 “全部” 已经存在，我们只需在“全部”后面追加年份按钮
+        const allBtn = container.querySelector('.year-btn[data-year="all"]');
+        // 清除除了“全部”以外的其它原生日志（防止重复生成）
+        const existingNonAll = container.querySelectorAll('.year-btn:not([data-year="all"])');
+        existingNonAll.forEach(btn => btn.remove());
+        
+        allYears.forEach(year => {
+            const btn = document.createElement('button');
+            btn.className = 'year-btn';
+            btn.setAttribute('data-year', year);
+            btn.textContent = year;
+            container.appendChild(btn);
+        });
+        // 重新绑定年份点击事件
+        attachYearEvents();
+    }
+    
+    let currentYear = "all";     // 当前选中年份
+    let currentKeyword = "";     // 当前搜索关键字
+    
+    // 渲染卡片
+    function renderPapers() {
+        const container = document.getElementById('papersContainer');
+        if(!container) return;
+        
+        let filtered = [...papersData];
+        // 年份筛选
+        if(currentYear !== "all") {
+            filtered = filtered.filter(p => p.year == currentYear);
+        }
+        // 关键字筛选 (题目、描述、科目标签、年份)
+        if(currentKeyword.trim() !== "") {
+            const kw = currentKeyword.trim().toLowerCase();
+            filtered = filtered.filter(p => {
+                return p.title.toLowerCase().includes(kw) ||
+                       p.description.toLowerCase().includes(kw) ||
+                       p.subjects.some(sub => sub.toLowerCase().includes(kw)) ||
+                       p.year.toString().includes(kw) ||
+                       p.season.toLowerCase().includes(kw);
+            });
+        }
+        
+        if(filtered.length === 0) {
+            container.innerHTML = `<div class="empty-state">😭 没有找到相关真题，试试其他年份或关键词～</div>`;
+            return;
+        }
+        
+        // 生成卡片html
+        container.innerHTML = filtered.map(paper => {
+            // 处理pdf链接展示 (如果链接为#就替换为可提示，真实场景可替换为仓库内路径)
+            const viewPdfLink = paper.pdfUrl === "#" ? "javascript:void(0);" : paper.pdfUrl;
+            const viewDetailLink = paper.detailUrl === "#" ? "javascript:void(0);" : paper.detailUrl;
+            // 为了体验，若链接是#则弹出提示，告知上传真题PDF
+            const previewClick = paper.pdfUrl === "#" ? `alert('📌 真题PDF即将上传，您可以将文件放入仓库 /papers/ 目录并更新链接。\\n当前为演示模式，敬请期待。')` : `window.open('${paper.pdfUrl}', '_blank')`;
+            const detailClick = paper.detailUrl === "#" ? `alert('📖 解析/详情即将更新，欢迎补充资料。')` : `window.open('${paper.detailUrl}', '_blank')`;
+            
+            // 科目标签html
+            const subjectsHtml = paper.subjects.map(s => `<span class="subject-tag">${s}</span>`).join('');
+            
+            return `
+                <div class="paper-card">
+                    <div class="card-header">
+                        <span class="year-badge">${paper.year} 年</span>
+                        <span class="season">${paper.season}</span>
+                    </div>
+                    <div class="card-title">${escapeHtml(paper.title)}</div>
+                    <div class="card-desc">
+                        ${subjectsHtml}
+                        <span style="font-size:0.75rem; color:#6c7a8e;">${escapeHtml(paper.description)}</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-primary" onclick="${previewClick}">📄 在线预览/下载</button>
+                        <button class="btn-outline" onclick="${detailClick}">📝 真题解析</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    // 简单的防XSS辅助
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+    
+    // 年份筛选事件绑定 (动态绑定)
+    function attachYearEvents() {
+        const yearBtns = document.querySelectorAll('.year-btn');
+        yearBtns.forEach(btn => {
+            btn.removeEventListener('click', yearClickHandler);
+            btn.addEventListener('click', yearClickHandler);
+        });
+    }
+    
+    function yearClickHandler(e) {
+        const yearVal = e.currentTarget.getAttribute('data-year');
+        // 更新active样式
+        document.querySelectorAll('.year-btn').forEach(btn => btn.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        currentYear = yearVal;
+        renderPapers();
+    }
+    
+    // 搜索逻辑
+    function performSearch() {
+        const searchInput = document.getElementById('searchInput');
+        currentKeyword = searchInput ? searchInput.value : "";
+        renderPapers();
+    }
+    
+    function resetSearchAndFilter() {
+        const searchInput = document.getElementById('searchInput');
+        if(searchInput) searchInput.value = "";
+        currentKeyword = "";
+        // 重置年份为全部
+        currentYear = "all";
+        const allBtn = document.querySelector('.year-btn[data-year="all"]');
+        if(allBtn) {
+            document.querySelectorAll('.year-btn').forEach(btn => btn.classList.remove('active'));
+            allBtn.classList.add('active');
+        }
+        renderPapers();
+    }
+    
+    // 附加：为仓库链接添加友好的仓库地址（用户可修改为自己的408仓库地址）
+    function initRepoLink() {
+        const repoLink = document.getElementById('repoLink');
+        if(repoLink) {
+            // 因为仓库是408，我们可以指向GitHub仓库根目录，用户部署后可自行修改
+            repoLink.setAttribute('href', 'https://github.com/你的用户名/408');
+            repoLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('✨ 请将此链接修改为你的实际GitHub仓库地址! \n比如: https://github.com/username/408');
+                window.open('https://github.com', '_blank');
+            });
+        }
+    }
+    
+    // 初始化全部
+    function init() {
+        buildYearFilters();     // 生成年份按钮
+        // 初始状态: 全部年份, 无搜索
+        currentYear = "all";
+        currentKeyword = "";
+        renderPapers();
+        
+        // 绑定搜索框事件
+        const searchBtn = document.getElementById('searchBtn');
+        const searchInput = document.getElementById('searchInput');
+        if(searchBtn) searchBtn.addEventListener('click', performSearch);
+        if(searchInput) {
+            searchInput.addEventListener('keypress', (e) => {
+                if(e.key === 'Enter') performSearch();
+            });
+        }
+        // 可添加重置按钮？简单加个隐藏重置？为了体验，可以给hero或者filter-bar加隐形clear，但直接在搜索框旁边加了个小清除逻辑：双击搜索框清空（可选）
+        if(searchInput) {
+            searchInput.addEventListener('dblclick', function() {
+                this.value = '';
+                performSearch();
+            });
+        }
+        initRepoLink();
+        // 为所有模拟卡片链接占位说明友好提示 (全局委托已经通过onclick内联处理)
+    }
+    
+    // 调用初始化
+    init();
+    
+    // 如果未来需要添加新的数据，也可以通过此方式重新渲染，完整保留交互
+    window.updatePapers = function(newData) {
+        console.warn("自定义扩展: 可调用此方法动态更新真题库");
+        // 可扩展
+    };
+</script>
+</body>
+</html>
